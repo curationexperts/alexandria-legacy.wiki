@@ -9,6 +9,8 @@ Image.all.each_with_index do |image, idx|
     image.update_index
   rescue Oargun::RDF::Controlled::ControlledVocabularyError
     puts 'err'
+  rescue ActiveFedora::ConstraintError
+    puts "constraint error #{image.id}"
   end
 end
 ```
