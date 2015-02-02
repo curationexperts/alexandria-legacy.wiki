@@ -4,11 +4,11 @@ Reindex with error catch
 
 ```ruby
 Image.all.each_with_index do |image, idx|
- begin
+  begin
     puts idx
     image.update_index
- rescue Oargun::RDF::Controlled::ControlledVocabularyError
+  rescue Oargun::RDF::Controlled::ControlledVocabularyError
     puts 'err'
- end
+  end
 end
 ```
