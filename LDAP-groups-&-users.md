@@ -1,5 +1,6 @@
-LDAP server:
-Relevant ldif files are in /etc/ldap.
+LDAP server:  
+ldap.curationexperts.com  
+Relevant ldif files are in /etc/ldap.  
 To review all entries in the LDAP server:
 ```
 sudo ldapsearch -x -b dc=dce,dc=com
