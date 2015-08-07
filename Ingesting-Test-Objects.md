@@ -9,7 +9,7 @@ RAILS_ENV=production script/import_csv ~/adrl-dm/ingest-ready/pamss045\(Couper\)
  * MODS import:  
 
 ```
-RAILS_ENV=production script/import_mods_records /opt/forked-mods-for-adrl/mods_demo_set/demo_sbhcmss36_SantaBarbaraPicturePostcards /opt/ucsb_images/dpsstore1/special_collections/mss36-sb-postcards/tiff-a16
+RAILS_ENV=production script/import_mods_records /opt/forked-mods-for-adrl/mods_demo_set/demo_sbhcmss36_SantaBarbaraPicturePostcards /opt/ucsb_images/dpsstore1/special_collections/mss36-sb-postcards/tiff-a16/
 ```
 
 * ETD import:  
