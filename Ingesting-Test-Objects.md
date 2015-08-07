@@ -1,0 +1,34 @@
+## Metadata and objects available for ingest on the DCE sandbox:
+
+Santa Barbara Postcards (MODS importer uses directories):  
+MODS metadata: `/opt/forked-mods-for-adrl/mods_demo_set/demo_sbhcmss36_SantaBarbaraPicturePostcards/`  
+files: `/opt/ucsb_images/dpsstore1/special_collections/mss36-sb-postcards/tiff-a16/`  
+collection: `/opt/forked-mods-for-adrl/mods_demo_set/collection_records/`  
+
+Flying A Studios Photographs (MODS importer uses directories):  
+MODS metadata: `/opt/forked-mods-for-adrl/mods_demo_set/demo_sbhcmss78_FlyingAStudios`  
+files: `/opt/ucsb_images/dpsstore1/special_collections/spc-flying-a/conway-2010/16bit/`  
+collection: `/opt/forked-mods-for-adrl/mods_demo_set/collection_records/`  
+
+Couper musical scores (CSV importer uses files):  
+CSV metadata: `/home/centos/adrl-dm/ingest-ready/pamss045(Couper)/pamss045(Couper)-objects.csv`  
+files: `/opt/csv_imports/images/couper/`  
+collection: `/home/centos/adrl-dm/ingest-ready/pamss045(Couper)/pamss045(Couper)-collection.csv`  
+
+Rogers Photographs (MODS importer uses directories):  
+MODS metadata: `/home/centos/adrl-dm/ingest-ready/hpamss32(Rogers)/objects/`  
+files: `/opt/csv_imports/images/rogers/`  
+collection: `/home/centos/adrl-dm/ingest-ready/hpamss32(Rogers)/collection/`  
+
+McPeak Photographs:  
+(this collection won't ingest until the CSV importer can convert lc_subject strings to local subjects)  
+CSV metadata: `/home/centos/adrl-dm/ingest-ready/mss292(McPeak)/mss292(McPeak)-objects.csv`  
+files: `/opt/csv_imports/images/mcpeak/`  
+collection: `/home/centos/adrl-dm/ingest-ready/mss292(McPeak)/mss292(McPeak)-collection.csv`  
+
+ETDs:  
+object metadata: `/opt/download_root/marc/`  
+# to be replaced by an API call to Aleph for current & complete ETD metadata  
+files: `/opt/download_root/proquest/`  
+collection: `/home/centos/etd/`  
+# ETD collection metadata is MODS, so the importer accepts a directory, not a file  
