@@ -1,6 +1,6 @@
 ## Metadata and objects available for ingest on the DCE sandbox:
 
-### Sample commands (from /opt/alex2/current):
+### Sample commands (run from /opt/alex2/current):
 * CSV import:  
 
 ```
