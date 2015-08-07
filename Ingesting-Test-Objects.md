@@ -1,5 +1,25 @@
 ## Metadata and objects available for ingest on the DCE sandbox:
 
+### Sample commands (from /opt/alex2/current):
+* CSV import:  
+
+```
+RAILS_ENV=production script/import_csv ~/adrl-dm/ingest-ready/pamss045\(Couper\)/pamss045\(Couper\)-objects.csv /opt/csv_imports/images/couper/
+```
+ * MODS import:  
+
+```
+RAILS_ENV=production script/import_mods_records /opt/forked-mods-for-adrl/mods_demo_set/demo_sbhcmss36_SantaBarbaraPicturePostcards /opt/ucsb_images/dpsstore1/special_collections/mss36-sb-postcards/tiff-a16
+```
+
+* ETD import:  
+
+```
+RAILS_ENV=production bundle exec traject -c traject_config.rb /opt/download_root/marc/004092416.xml
+```
+
+### Locations
+
 Santa Barbara Postcards (MODS importer uses directories):  
 MODS metadata: `/opt/forked-mods-for-adrl/mods_demo_set/demo_sbhcmss36_SantaBarbaraPicturePostcards/`  
 files: `/opt/ucsb_images/dpsstore1/special_collections/mss36-sb-postcards/tiff-a16/`  
