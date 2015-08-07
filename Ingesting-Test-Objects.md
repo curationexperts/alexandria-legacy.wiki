@@ -21,7 +21,8 @@ files: `/opt/csv_imports/images/rogers/`
 collection: `/home/centos/adrl-dm/ingest-ready/hpamss32(Rogers)/collection/`  
 
 McPeak Photographs:  
-(this collection won't ingest until the CSV importer can convert lc_subject strings to local subjects)  
+* (this collection won't ingest until the CSV importer can convert lc_subject strings to local subjects)  
+
 CSV metadata: `/home/centos/adrl-dm/ingest-ready/mss292(McPeak)/mss292(McPeak)-objects.csv`  
 files: `/opt/csv_imports/images/mcpeak/`  
 collection: `/home/centos/adrl-dm/ingest-ready/mss292(McPeak)/mss292(McPeak)-collection.csv`  
