@@ -29,6 +29,8 @@ collection: `/home/centos/adrl-dm/ingest-ready/mss292(McPeak)/mss292(McPeak)-col
 ETDs:  
 object metadata: `/opt/download_root/marc/`  
 * to be replaced by an API call to Aleph for current & complete ETD metadata  
+
 files: `/opt/download_root/proquest/`  
 collection: `/home/centos/etd/`  
+
 * ETD collection metadata is MODS, so the importer accepts a directory, not a file  
