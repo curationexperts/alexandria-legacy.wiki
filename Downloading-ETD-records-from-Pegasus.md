@@ -27,7 +27,7 @@ bundle exec rake marc:download
 3. Because the ingest can potentially take quite a long time, we've found it useful to run the actual import in a `screen` session.
 4. Run the MARC ingest as described on the main README under [MARC Records (ETDs)](https://github.com/curationexperts/alexandria-v2#marc-records-etds) i.e.
 ```
-RAILS_ENV=production bundle exec rake traject -c traject_config.rb /opt/download_root/marc/etds1-150.xml
+RAILS_ENV=production bundle exec traject -c traject_config.rb /opt/download_root/marc/etds1-150.xml | tee -a etd-import.log
 ```
 *NOTE:* for the final path, substitute the file location & name you used in step 1.
 
