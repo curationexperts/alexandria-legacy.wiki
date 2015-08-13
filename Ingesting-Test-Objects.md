@@ -1,10 +1,13 @@
-## Metadata and objects available for ingest on the DCE sandbox:
+## Metadata and objects available for ingest on the DCE (java 8) sandbox:
 
 ### Sample commands (run from /opt/alex2/current):
-* CSV import:  
+* CSV imports:  
 
 ```
-RAILS_ENV=production script/import_csv ~/adrl-dm/ingest-ready/pamss045\(Couper\)/pamss045\(Couper\)-objects.csv /opt/csv_imports/images/couper/
+RAILS_ENV=production script/import_csv /opt/adrl-dm/ingest-ready/pamss045\(Couper\)/pamss045\(Couper\)-objects.csv /opt/csv_imports/images/couper/
+```
+```
+RAILS_ENV=production script/import_csv /opt/adrl-dm/ingest-ready/pamss045\(Couper\)/pamss045\(Couper\)-collection.csv Collection
 ```
  * MODS import:  
 
@@ -31,27 +34,27 @@ files: `/opt/ucsb_images/dpsstore1/special_collections/spc-flying-a/conway-2010/
 collection: `/opt/forked-mods-for-adrl/mods_demo_set/collection_records/`  
 
 Couper musical scores (CSV importer uses files):  
-CSV metadata: `/home/centos/adrl-dm/ingest-ready/pamss045(Couper)/pamss045(Couper)-objects.csv`  
+CSV metadata: `/opt/adrl-dm/ingest-ready/pamss045(Couper)/pamss045(Couper)-objects.csv`  
 files: `/opt/csv_imports/images/couper/`  
-collection: `/home/centos/adrl-dm/ingest-ready/pamss045(Couper)/pamss045(Couper)-collection.csv`  
+collection: `/opt/adrl-dm/ingest-ready/pamss045(Couper)/pamss045(Couper)-collection.csv`  
 
 Rogers Photographs (MODS importer uses directories):  
-MODS metadata: `/home/centos/adrl-dm/ingest-ready/hpamss32(Rogers)/objects/`  
+MODS metadata: `/opt/adrl-dm/ingest-ready/hpamss32(Rogers)/objects/`  
 files: `/opt/csv_imports/images/rogers/`  
-collection: `/home/centos/adrl-dm/ingest-ready/hpamss32(Rogers)/collection/`  
+collection: `/opt/adrl-dm/ingest-ready/hpamss32(Rogers)/collection/`  
 
 McPeak Photographs:  
 * (this collection won't ingest until the CSV importer can convert lc_subject strings to local subjects)  
 
-CSV metadata: `/home/centos/adrl-dm/ingest-ready/mss292(McPeak)/mss292(McPeak)-objects.csv`  
+CSV metadata: `/opt/adrl-dm/ingest-ready/mss292(McPeak)/mss292(McPeak)-objects.csv`  
 files: `/opt/csv_imports/images/mcpeak/`  
-collection: `/home/centos/adrl-dm/ingest-ready/mss292(McPeak)/mss292(McPeak)-collection.csv`  
+collection: `/opt/adrl-dm/ingest-ready/mss292(McPeak)/mss292(McPeak)-collection.csv`  
 
 ETDs:  
 object metadata: `/opt/download_root/marc/`  
 * to be replaced by an API call to Aleph for current & complete ETD metadata  
 
 files: `/opt/download_root/proquest/`  
-collection: `/home/centos/etd/`  
+collection: `/opt/home/centos/etd/`  
 
 * ETD collection metadata is MODS, so the importer accepts a directory, not a file  
