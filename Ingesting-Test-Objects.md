@@ -20,6 +20,7 @@ RAILS_ENV=production script/import_mods_records /opt/forked-mods-for-adrl/mods_d
 ```
 RAILS_ENV=production bundle exec traject -c traject_config.rb /opt/download_root/marc/004092416.xml
 ```
+**NOTE: The object-level ingest process holds the related collection object in memory - if you ingest collection-level metadata and object-level metadata concurrently, your collection-level metadata will likely be overwritten by the object-level ingest. Either ingest the collection-level metadata first, or wait until all members have been ingested before ingesting collection-level metadata.**
 
 ### Locations
 
