@@ -17,7 +17,7 @@ Importing
     ```bash
 curl "http://pegasus-test.library.ucsb.edu:5661/sba01pub?version=1.1&operation=searchRetrieve&maximumRecords=150&startRecord=1&query=(marc.947.a=pqd)" > etds1-150.xml
     ```
-    b. to automate the download, checkout the `downloader` branch and run
+    b. to automate the download, we've created a rake task that download the marc records groups of 250
     ```bash
 bundle exec rake marc:download
     ```
