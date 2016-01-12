@@ -53,7 +53,7 @@ There is also currently a prototype downloader in the `downloader` branch.  Use 
 ```
 bundle exec rake marc:download
 ```
-This will download MARCxml in batches of [BATCH_SIZE](https://github.com/curationexperts/alexandria-v2/blob/downloader/lib/tasks/marc.rake#L7) from the host defined as [PEGASUS](https://github.com/curationexperts/alexandria-v2/blob/downloader/lib/tasks/marc.rake#L5).  *Be sure to point PEGASUS at the production catalog server if you're running this task for realz.*  This will produce a series of files named *etdsxxx_yyy.xml* in the `download_root/marc` directory that can each be imported.  It also writes a file called *all_etds.xml* which contains all the ETD records if you want to run a single large import.  
+This will download MARCxml in batches of [BATCH_SIZE](https://github.com/curationexperts/alexandria-v2/blob/master/lib/tasks/marc.rake#L5) from the host defined as [PEGASUS](https://github.com/curationexperts/alexandria-v2/blob/master/config/application.yml#L3).  *Be sure to point PEGASUS at the production catalog server if you're running this task for realz.*  This will produce a series of files named *etdsxxx_yyy.xml* in the `download_root/marc` directory that can each be imported.  It also writes a file called *all_etds.xml* which contains all the ETD records if you want to run a single large import.  
 
 **NOTE:** we've noticed a limit on the maximum number of records that the Pegasus SRU will return at a time.  It seems to limit somewhere at or around 234 records.  In practice, we've found it safest to set BATCH_SIZE between 100 to 150 records per batch.
 
