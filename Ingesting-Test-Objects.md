@@ -1,18 +1,18 @@
 ## Metadata and objects available for ingest on the DCE (java 8) sandbox:
 
-### Sample commands (run from /opt/alex2/current):
+### Sample commands (run from /opt/alexandria-2/current):
 * CSV imports:  
 
 ```
-RAILS_ENV=production script/import_csv /opt/adrl-dm/ingest-ready/pamss045\(Couper\)/pamss045\(Couper\)-objects.csv /data/objects-couper/
+RAILS_ENV=production bin/ingest-csv /data/adrl-dm/ingest-ready/pamss045\(Couper\)/pamss045\(Couper\)-objects.csv /data/objects-couper/
 ```
 ```
-RAILS_ENV=production script/import_csv /opt/adrl-dm/ingest-ready/pamss045\(Couper\)/pamss045\(Couper\)-collection.csv Collection
+RAILS_ENV=production bin/ingest-csv /data/adrl-dm/ingest-ready/pamss045\(Couper\)/pamss045\(Couper\)-collection.csv Collection
 ```
  * MODS import:  
 
 ```
-RAILS_ENV=production script/import_mods_records /opt/forked-mods-for-adrl/mods_demo_set/demo_sbhcmss36_SantaBarbaraPicturePostcards /data/objects-postcards/
+RAILS_ENV=production bin/ingest-mods /data/forked-mods-for-adrl/mods_demo_set/demo_sbhcmss36_SantaBarbaraPicturePostcards /data/objects-postcards/
 ```
 
 * ETD import:  
@@ -25,31 +25,31 @@ RAILS_ENV=production bundle exec traject -c traject_config.rb /opt/download_root
 ### Locations
 
 Santa Barbara Postcards (MODS importer uses directories):  
-MODS metadata: `/opt/forked-mods-for-adrl/mods_demo_set/demo_sbhcmss36_SantaBarbaraPicturePostcards/`  
+MODS metadata: `/data/forked-mods-for-adrl/mods_demo_set/demo_sbhcmss36_SantaBarbaraPicturePostcards/`  
 files: `/data/objects-postcards/`  
-collection: `/opt/forked-mods-for-adrl/mods_demo_set/collection_records/`  
+collection: `/data/forked-mods-for-adrl/mods_demo_set/collection_records/`  
 
 Flying A Studios Photographs (MODS importer uses directories):  
-MODS metadata: `/opt/forked-mods-for-adrl/mods_demo_set/demo_sbhcmss78_FlyingAStudios`  
+MODS metadata: `/data/forked-mods-for-adrl/mods_demo_set/demo_sbhcmss78_FlyingAStudios`  
 files: `/data/objects-flyingA/`  
-collection: `/opt/forked-mods-for-adrl/mods_demo_set/collection_records/`  
+collection: `/data/forked-mods-for-adrl/mods_demo_set/collection_records/`  
 
 Couper musical scores (CSV importer uses files):  
-CSV metadata: `/opt/adrl-dm/ingest-ready/pamss045(Couper)/pamss045(Couper)-objects.csv`  
+CSV metadata: `/data/adrl-dm/ingest-ready/pamss045(Couper)/pamss045(Couper)-objects.csv`  
 files: `/data/objects-couper/`  
-collection: `/opt/adrl-dm/ingest-ready/pamss045(Couper)/pamss045(Couper)-collection.csv`  
+collection: `/data/adrl-dm/ingest-ready/pamss045(Couper)/pamss045(Couper)-collection.csv`  
 
 Rogers Photographs (MODS importer uses directories):  
-MODS metadata: `/opt/adrl-dm/ingest-ready/hpamss32(Rogers)/objects/`  
+MODS metadata: `/data/adrl-dm/ingest-ready/hpamss32(Rogers)/objects/`  
 files: `/data/objects-rogers/`  
-collection: `/opt/adrl-dm/ingest-ready/hpamss32(Rogers)/collection/`  
+collection: `/data/adrl-dm/ingest-ready/hpamss32(Rogers)/collection/`  
 
 McPeak Photographs:  
 * (this collection won't ingest until the CSV importer can convert lc_subject strings to local subjects)  
 
-CSV metadata: `/opt/adrl-dm/ingest-ready/mss292(McPeak)/mss292(McPeak)-objects.csv`  
+CSV metadata: `/data/adrl-dm/ingest-ready/mss292(McPeak)/mss292(McPeak)-objects.csv`  
 files: `/data/objects-mcpeak/`  
-collection: `/opt/adrl-dm/ingest-ready/mss292(McPeak)/mss292(McPeak)-collection.csv`  
+collection: `/data/adrl-dm/ingest-ready/mss292(McPeak)/mss292(McPeak)-collection.csv`  
 
 ETDs:  
 object metadata: `/opt/download_root/marc/`  
