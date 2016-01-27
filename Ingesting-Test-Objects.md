@@ -4,7 +4,7 @@
 * CSV imports:  
 
 ```
-RAILS_ENV=production script/import_csv /opt/adrl-dm/ingest-ready/pamss045\(Couper\)/pamss045\(Couper\)-objects.csv /opt/csv_imports/images/couper/
+RAILS_ENV=production script/import_csv /opt/adrl-dm/ingest-ready/pamss045\(Couper\)/pamss045\(Couper\)-objects.csv /data/objects-couper/
 ```
 ```
 RAILS_ENV=production script/import_csv /opt/adrl-dm/ingest-ready/pamss045\(Couper\)/pamss045\(Couper\)-collection.csv Collection
@@ -12,7 +12,7 @@ RAILS_ENV=production script/import_csv /opt/adrl-dm/ingest-ready/pamss045\(Coupe
  * MODS import:  
 
 ```
-RAILS_ENV=production script/import_mods_records /opt/forked-mods-for-adrl/mods_demo_set/demo_sbhcmss36_SantaBarbaraPicturePostcards /opt/ucsb_images/dpsstore1/special_collections/mss36-sb-postcards/tiff-a16/
+RAILS_ENV=production script/import_mods_records /opt/forked-mods-for-adrl/mods_demo_set/demo_sbhcmss36_SantaBarbaraPicturePostcards /data/objects-postcards/
 ```
 
 * ETD import:  
@@ -26,29 +26,29 @@ RAILS_ENV=production bundle exec traject -c traject_config.rb /opt/download_root
 
 Santa Barbara Postcards (MODS importer uses directories):  
 MODS metadata: `/opt/forked-mods-for-adrl/mods_demo_set/demo_sbhcmss36_SantaBarbaraPicturePostcards/`  
-files: `/opt/ucsb_images/dpsstore1/special_collections/mss36-sb-postcards/tiff-a16/`  
+files: `/data/objects-postcards/`  
 collection: `/opt/forked-mods-for-adrl/mods_demo_set/collection_records/`  
 
 Flying A Studios Photographs (MODS importer uses directories):  
 MODS metadata: `/opt/forked-mods-for-adrl/mods_demo_set/demo_sbhcmss78_FlyingAStudios`  
-files: `/opt/ucsb_images/dpsstore1/special_collections/spc-flying-a/conway-2010/16bit/`  
+files: `/data/objects-flyingA/`  
 collection: `/opt/forked-mods-for-adrl/mods_demo_set/collection_records/`  
 
 Couper musical scores (CSV importer uses files):  
 CSV metadata: `/opt/adrl-dm/ingest-ready/pamss045(Couper)/pamss045(Couper)-objects.csv`  
-files: `/opt/csv_imports/images/couper/`  
+files: `/data/objects-couper/`  
 collection: `/opt/adrl-dm/ingest-ready/pamss045(Couper)/pamss045(Couper)-collection.csv`  
 
 Rogers Photographs (MODS importer uses directories):  
 MODS metadata: `/opt/adrl-dm/ingest-ready/hpamss32(Rogers)/objects/`  
-files: `/opt/csv_imports/images/rogers/`  
+files: `/data/objects-rogers/`  
 collection: `/opt/adrl-dm/ingest-ready/hpamss32(Rogers)/collection/`  
 
 McPeak Photographs:  
 * (this collection won't ingest until the CSV importer can convert lc_subject strings to local subjects)  
 
 CSV metadata: `/opt/adrl-dm/ingest-ready/mss292(McPeak)/mss292(McPeak)-objects.csv`  
-files: `/opt/csv_imports/images/mcpeak/`  
+files: `/data/objects-mcpeak/`  
 collection: `/opt/adrl-dm/ingest-ready/mss292(McPeak)/mss292(McPeak)-collection.csv`  
 
 ETDs:  
