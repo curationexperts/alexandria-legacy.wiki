@@ -23,6 +23,6 @@ If your system is set up so you can run a console for your local development env
 ```
 bundle exec script bin/export-authorities
 ```
-This should create a local csv file with the names & ids for the local authorities on the remote system. (the name and location of the file are displayed on the console at the end of the exporter run).
-5. Check that the CSV has the entries you'd expect
+This should create a local csv file with the names & ids for the local authorities on the remote system. (the name and location of the file are displayed on the console at the end of the exporter run).  
+5. Check that the CSV has the entries you'd expect  
 6. Restore your `config/solr.yml` & `config/fedora.yml` files to their normal state
