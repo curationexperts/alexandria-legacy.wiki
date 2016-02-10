@@ -16,10 +16,10 @@ This assumes you have all of the configuration correctly setup for a production 
 #### Even more complex: Local development system, export from remote production environment
 If your system is set up so you can run a console for your local development environment, i.e. you can successfully run `bundle exec rails c`, you can modify your development configuration to point at the remote system.
 
-1. Make a backup of your local `config/solr.yml` & `config/fedora.yml` files (or comment out the `development:` section in them
+1. Make a backup of your local `config/solr.yml` & `config/fedora.yml` files (or comment out the `development:` section in each file)
 2. Inspect the solr and fedora files on the remote system: `config/solr.yml` & `config/fedora.yml`
-3. Copy the settings from the `production:` section of those filse over the `development:` settings in your local files
-4. You have now broken your local development environment (see step 1), but you should be able to run the export script  
+3. Copy the settings from the `production:` section of those files on the remote system into the `development:` settings in your local files
+4. You have now broken your local development environment (see step 1), but you should still be able to run the export script  
 ```
 bundle exec script bin/export-authorities
 ```
