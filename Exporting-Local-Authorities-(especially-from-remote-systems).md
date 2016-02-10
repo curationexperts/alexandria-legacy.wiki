@@ -20,9 +20,9 @@ If your system is set up so you can run a console for your local development env
 2. Inspect the solr and fedora files on the remote system: `config/solr.yml` & `config/fedora.yml`
 3. Copy the settings from the `production:` section of those files on the remote system into the `development:` settings in your local files
 4. You have now broken your local development environment (see step 1), but you should still be able to run the export script  
-```
-bundle exec script bin/export-authorities
-```
-This should create a local csv file with the names & ids for the local authorities on the remote system. (the name and location of the file are displayed on the console at the end of the exporter run).  
+    ```
+    bundle exec script bin/export-authorities
+    ```
+    This should create a local csv file with the names & ids for the local authorities on the remote system. (the name and location of the file are displayed on the console at the end of the exporter run).  
 5. Check that the CSV has the entries you'd expect  
 6. Restore your `config/solr.yml` & `config/fedora.yml` files to their normal state
