@@ -1,5 +1,13 @@
 The goal is to set up a full new system (fedora, solr, alexandria-v2 app, etc) in parallel with the old system, then re-import all the existing records into the new system.  That way there will be no down-time because the old system will still be in place while the new system is being prepared.
 
+## Questions / Issues
+
+* Make sure UCSB has the list of changes to the CVS and MODS files.
+
+* When should we port over the old minter state file?
+
+* Do we expect FileSet counts to be the same?  (Does curation_concerns have different derivatives or anything?)
+
 ## Migration Process
 
 * Make sure everyone at UCSB knows that they shouldn't be importing or editing any records in the old fedora during this process.
@@ -45,10 +53,3 @@ The goal is to set up a full new system (fedora, solr, alexandria-v2 app, etc) i
 
 * Retire the old system.
 
-## Questions / Issues
-
-* Make sure UCSB has the list of changes to the CVS and MODS files.
-
-* When should we port over the old minter state file?
-
-* Do we expect FileSet counts to be the same?  (Does curation_concerns have different derivatives or anything?)
