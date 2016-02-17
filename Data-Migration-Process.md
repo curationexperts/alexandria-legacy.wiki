@@ -8,6 +8,8 @@ The goal is to set up a full new system (fedora, solr, alexandria-v2 app, etc) i
 
 * Do we expect FileSet counts to be the same?  (Does curation_concerns have different derivatives or anything?)
 
+* Before verification steps, may need to wait for background jobs to finish running.
+
 ## Migration Process
 
 * Make sure everyone at UCSB knows that they shouldn't be importing or editing any records in the old fedora during this process.
