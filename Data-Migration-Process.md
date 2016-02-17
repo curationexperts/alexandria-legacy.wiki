@@ -37,6 +37,8 @@ The goal is to set up a full new system (fedora, solr, alexandria-v2 app, etc) i
 
   * Spot check some records to make sure they point to the correct local authorities (creator, photographer, subject, etc)
 
+  * Spot check some records and make sure all the metadata is correct
+
 * Import new records, such as wax cylinders.
 
 * DNS changes and whatever else is necessary to cut over to the new system.
