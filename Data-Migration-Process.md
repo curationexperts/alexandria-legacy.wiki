@@ -6,10 +6,6 @@ The goal is to set up a full new system (fedora, solr, alexandria-v2 app, etc) i
 
 * When should we port over the old minter state file?
 
-* Do we expect FileSet counts to be the same?  (Does curation_concerns have different derivatives or anything?)
-
-* Before verification steps, may need to wait for background jobs to finish running.
-
 ## Migration Process
 
 * Make sure everyone at UCSB knows that they shouldn't be importing or editing any records in the old fedora during this process.
@@ -18,10 +14,12 @@ The goal is to set up a full new system (fedora, solr, alexandria-v2 app, etc) i
 
 * Export local authorities from the old fedora (produces a CSV file).  See these [notes about how to run the export](https://github.com/curationexperts/alexandria-v2/wiki/Exporting-Local-Authorities-%28especially-from-remote-systems%29)
 
+* While your environment is still connected to the old fedora, run the object counts task so that you can verify object counts later:  `rake fedora:count`
+
 * Import local authorities into the new system (using the CSV file from the previous step).  See these [notes about how to run the import](https://github.com/curationexperts/alexandria-v2#local-authorities)
 
 * Verification - perform checks to make sure old local authorities are correctly migrated:
-  * Compare object counts after importing local authorities (old fedora vs new fedora):  Agent, Person, Group, Organization, Topic.
+  * Run `rake fedora:count` and compare object counts to the counts from the old fedora:  Agent, Person, Group, Organization, Topic.  (At this point, all the other models will have zero objects)
 
   * Spot check a few records of each type, make sure the new records have the same fedora ID as the old records.
 
@@ -30,6 +28,8 @@ The goal is to set up a full new system (fedora, solr, alexandria-v2 app, etc) i
 * Export ARKs from the old fedora
 
 * Create records in the new system with the correct ARKs
+
+* Wait for all background jobs to finish before you verify the state of the new fedora.
 
 * Verification
   * Compare object counts after all data is imported (old fedora vs new fedora):  ETD, Image, Collection, FileSet, Agent, Person, Group, Organization, Topic
