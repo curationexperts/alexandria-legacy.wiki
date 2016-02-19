@@ -1,6 +1,6 @@
 ###Background
 
-Since the production environment doesn't have the latest code (including the new export & ingest scripts), we can run the exports directly from the Rails root of the production server.  Instead, you can configure some other environment (such as your development laptop) to point to the production fedora, and then run the export scripts from that Rails root.
+Since the production environment doesn't have the latest code (including the new export & ingest scripts), we can't run the exports directly from the Rails root of the production server.  Instead, you can configure some other environment (such as your development laptop) to point to the production fedora, and then run the export scripts from that Rails root.
 
 **Important**:  Your development environment (or where-ever you plan to run the exports from) needs to have the latest code, not the version of the code that is running in the production environment.  The latest code contains all the export script and schema changes that are needed for a proper export.
 
