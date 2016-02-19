@@ -62,5 +62,75 @@ Some data will need to be exported from from the old system and imported into th
 
 ## Changes to existing MODS and CSV files
 
-Coming soon...
+
+### Changes to MODS files
+
+#### ATTRIBUTE: work_type / typeOfResource
+
+For an image file:
+
+Instead of this:
+```
+<mods:typeOfResource>still image</mods:typeOfResource>
+```
+
+Change it to this:
+```
+<mods:typeOfResource authority="lcrt" authorityURI="http://id.loc.gov/vocabulary/resourceTypes" valueURI="http://id.loc.gov/vocabulary/resourceTypes/img">still image</mods:typeOfResource>
+```
+
+For a collection file:
+
+Instead of this:
+```
+<mods:typeOfResource collection="yes">still image</mods:typeOfResource>
+```
+
+Change it to this:
+```
+<mods:typeOfResource collection="yes" authority="lcrt" authorityURI="http://id.loc.gov/vocabulary/resourceTypes" valueURI="http://id.loc.gov/vocabulary/resourceTypes/img">still image</mods:typeOfResource>
+```
+
+
+### Changes to CSV files
+
+#### ATTRIBUTE: work_type / typeOfResource
+
+In the work_type column, change Strings to URIs.
+e.g.  Change `notated music` to `http://id.loc.gov/vocabulary/resourceTypes/not`
+
+#### ATTRIBUTES: Local authorities, such as lc_subject, composer, contributor
+
+For values that are Strings (not URIs), add a `*_type` column ahead of the normal column.  [See this page for more details](https://github.com/curationexperts/alexandria-v2/blob/master/README.md#how-to-specify-the-type-of-a-local-authority-for-csv-ingest).
+
+For values that are URIs, you need to use the public URI instead of the fedora URI
+
+For any URI like this:
+```
+http://127.0.0.1:8983/fedora/rest/dev/21/94/57/49/21945749-2fcd-4748-9dc1-60d02df1e1d0
+```
+
+Would need to change to something like this:
+```
+http://alexandria.ucsb.edu/authorities/people/21945749-2fcd-4748-9dc1-60d02df1e1d0
+```
+
+#### ATTRIBUTES:  Date ranges
+
+Change the name of the column in the CSV file.  The end of a date range has a slightly different name (`*_finish_*` instead of `*_end_*`)  
+For example:  
+  Old name: "created_end_qualifier"  
+  New name: "created_finish_qualifier"  
+
+#### ATTRIBUTE:  restrictions
+
+Change the name of the column in the CSV file.
+
+  Old name: "use_restrictions"  
+  New name: "restrictions"  
+
+#### ATTRIBUTE: type
+
+A new header called "type" can have the value "Image" or "Collection".
+
 
