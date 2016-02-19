@@ -1,57 +1,66 @@
+## Background
+
 The goal is to set up a full new system (fedora, solr, alexandria-v2 app, etc) in parallel with the old system, then re-import all the existing records into the new system.  That way there will be no down-time because the old system will still be in place while the new system is being prepared.
 
-## Questions / Issues
+Some data will need to be exported from from the old system and imported into the new system since that data might not exist in the CSV and MODS files that are used for importing records (e.g. ARKs and URIs that were minted by the old system).
 
-* Make sure UCSB has the list of changes to the CVS and MODS files.
-
-* When should we port over the old minter state file?
 
 ## Migration Process
 
-* Make sure everyone at UCSB knows that they shouldn't be importing or editing any records in the old fedora during this process.
+* Make sure everyone at UCSB knows that they shouldn't be importing or editing any records in the old fedora during the migration.
 
 * Use ansible scripts to provision the new system.
 
-* Export local authorities from the old fedora (produces a CSV file).  See these [notes about how to run the export](https://github.com/curationexperts/alexandria-v2/wiki/Exporting-Local-Authorities-%28especially-from-remote-systems%29)
+* Copy the minter state file from the old system to the new system.
 
-* While your environment is still connected to the old fedora, run the object counts task so that you can verify object counts later:  `rake fedora:count`
+* Connect to the old fedora to export data.  See these [notes about how to connect your dev workspace to the old fedora](https://github.com/curationexperts/alexandria-v2/wiki/Exporting-Local-Authorities-%28especially-from-remote-systems%29)
 
-* Import local authorities into the new system (using the CSV file from the previous step).  See these [notes about how to run the import](https://github.com/curationexperts/alexandria-v2#local-authorities)
+  * Export local authorities from the old fedora (produces a CSV file).  Run: `bin/export-authorities`
 
-* Verification - perform checks to make sure old local authorities are correctly migrated:
+  * Export ARKs and IDs from the old fedora (produces another CSV file).  Run: `bin/export-identifiers`
+
+  * While your environment is still connected to the old fedora, run the object counts task so that you can verify object counts later.  Run: `rake fedora:count`, and save the output for later.
+
+* Import local authorities into the new system (using the CSV file from the previous steps).  See these [notes about how to run the import](https://github.com/curationexperts/alexandria-v2#local-authorities)
+
+* Verification - make sure local authorities are correctly migrated:
+
   * Run `rake fedora:count` and compare object counts to the counts from the old fedora:  Agent, Person, Group, Organization, Topic.  (At this point, all the other models will have zero objects)
 
-  * Spot check a few records of each type, make sure the new records have the same fedora ID as the old records.
+  * Spot check a few records of each type, make sure the new records have the same fedora ID as the old records and that the name/label is correct.
 
   * We should consider writing a script that prints every record type along with their IDs, and sorts them in a known way so that the same script can be run on the new fedora and the output from old and new fedora can be directly compared.
 
-* Export ARKs from the old fedora
+* Import ARKs and IDs into the new system (using the CSV file from the previous steps). Run: `bin/ingest-csv <path to csv file>`
 
-* Create records in the new system with the correct ARKs
+* Verification - perform checks to make sure ARKs and IDs are correctly migrated:
+
+  * Run `rake fedora:count` and compare object counts to the counts from the old fedora:  ETD, Image, Collection, Agent, Person, Group, Organization, Topic.  (At this point, FileSet will still have 0 records, but other types should match the counts from the old fedora)
+
+  * Spot check a few records of each type, make sure the new records have the same fedora ID, ARK, and accession number as the old fedora records (none of the other metadata will be filled in at this point).
+
+* Make sure UCSB has updated their existing CSV and MODs records with the new changes.  (See the list of changes below)
+
+* Import ETDs, Images, and Collections using the CSV, ETD, and MODS ingest scripts.  (See the README for specific instructions on how to run each type of ingest.)
 
 * Wait for all background jobs to finish before you verify the state of the new fedora.
 
 * Verification
-  * Compare object counts after all data is imported (old fedora vs new fedora):  ETD, Image, Collection, FileSet, Agent, Person, Group, Organization, Topic
 
-  * Spot check some records to make sure ARKs are correct (new ARK matches the ARK in the old fedora)
+  * Compare object counts after all data is imported:  At this point, the counts between the old and new fedora should match exactly for all types of records.
 
-* Make sure UCSB has updated their existing CSV and MODs records with the new changes
+  * Spot check some records and make sure all the metadata is correct, especially ARKs and references that point to local authorities (creator, photographer, subject, etc)
 
-* Import ETDs, Images, and Collections using the CSV, ETD, and MODS ingest scripts
-
-* Verification - perform checks to make sure old data is correctly migrated.  Do not proceed to import new records until you are confident that the old records are correct.
-    * Compare object counts after all data is imported (old fedora vs new fedora):  ETD, Image, Collection, FileSet, Agent, Person, Group, Organization, Topic
-
-  * Spot check some records to make sure ARKs are correct (new ARK matches the ARK in the old fedora)
-
-  * Spot check some records to make sure they point to the correct local authorities (creator, photographer, subject, etc)
-
-  * Spot check some records and make sure all the metadata is correct
+* Do not proceed to import any new records until you are confident that the old records are correct.
 
 * Import new records, such as wax cylinders.
 
 * DNS changes and whatever else is necessary to cut over to the new system.
 
 * Retire the old system.
+
+
+## Changes to existing MODS and CSV files
+
+Coming soon...
 
