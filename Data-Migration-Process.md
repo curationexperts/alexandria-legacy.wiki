@@ -31,7 +31,7 @@ Some data will need to be exported from from the old system and imported into th
 
   * We should consider writing a script that prints every record type along with their IDs, and sorts them in a known way so that the same script can be run on the new fedora and the output from old and new fedora can be directly compared.
 
-* Import ARKs and IDs into the new system (using the CSV file from the previous steps). Run: `bin/ingest-csv <path to csv file>`
+* Import ARKs and IDs into the new system (using the CSV file from the previous steps). Run: `bin/ingest-csv <path to csv file>`.  You will see a warning message that the image files won't be attached.  That is expected since we aren't attaching any files at this point.
 
 * Verification - perform checks to make sure ARKs and IDs are correctly migrated:
 
