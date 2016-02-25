@@ -11,7 +11,7 @@ Some data will need to be exported from from the old system and imported into th
 
 * Use ansible scripts to provision the new system.
 
-* Copy the minter state file from the old system to the new system.
+* Configure such that the minter state file goes to a persistent (and backed up) directory.
 
 * Connect to the old fedora to export data.  See these [notes about how to connect your dev workspace to the old fedora](https://github.com/curationexperts/alexandria-v2/wiki/Exporting-Local-Authorities-%28especially-from-remote-systems%29)
 
