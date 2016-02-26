@@ -1,7 +1,7 @@
 ## Metadata and objects available for ingest on the DCE (java 8) sandbox:
 
 ### Sample commands (run from /opt/alexandria-2/current):
-* CSV imports:  
+#### CSV imports:  
 
 ```
 RAILS_ENV=production bin/ingest-csv /data/adrl-dm/ingest-ready/pamss045\(Couper\)/pamss045\(Couper\)-objects.csv /data/objects-couper/
@@ -9,22 +9,23 @@ RAILS_ENV=production bin/ingest-csv /data/adrl-dm/ingest-ready/pamss045\(Couper\
 ```
 RAILS_ENV=production bin/ingest-csv /data/adrl-dm/ingest-ready/pamss045\(Couper\)/pamss045\(Couper\)-collection.csv Collection
 ```
- * MODS import:  
+#### MODS import:  
 
 ```
 RAILS_ENV=production bin/ingest-mods /data/forked-mods-for-adrl/mods_demo_set/demo_sbhcmss36_SantaBarbaraPicturePostcards /data/objects-postcards/
 ```
 
-* ETD import:  
+#### ETD import:  
 
 ```
 RAILS_ENV=production bundle exec traject -c traject_config.rb /opt/download_root/marc/004092416.xml
 ```
 **NOTE: The object-level ingest process holds the related collection object in memory - if you ingest collection-level metadata and object-level metadata concurrently, your collection-level metadata will likely be overwritten by the object-level ingest. Either ingest the collection-level metadata first, or wait until all members have been ingested before ingesting collection-level metadata.**
 
-### Cylinders
+#### Cylinders
 ```
 $ RAILS_ENV=production bin/ingest-csv /data/metadata-cylinders/cylinders-collection.csv
+$ RAILS_ENV=production bin/ingest-cylinders /data/metadata-cylinders/cylinders_samples_only_marc.xml /data/objects-cylinders/
 ```
 
 ### Locations
