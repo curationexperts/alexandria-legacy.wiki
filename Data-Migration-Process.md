@@ -13,6 +13,8 @@ Some data will need to be exported from from the old system and imported into th
 
 * Configure such that the minter state file goes to a persistent (and backed up) directory.
 
+## Change config to point to old system for export
+
 * Connect to the old fedora to export data.  See these [notes about how to connect your dev workspace to the old fedora](https://github.com/curationexperts/alexandria-v2/wiki/Exporting-Local-Authorities-%28especially-from-remote-systems%29)
 
   * Export local authorities from the old fedora (produces a CSV file).  Run: `bin/export-authorities`
@@ -20,6 +22,8 @@ Some data will need to be exported from from the old system and imported into th
   * Export ARKs and IDs from the old fedora (produces another CSV file).  Run: `bin/export-identifiers`
 
   * While your environment is still connected to the old fedora, run the object counts task so that you can verify object counts later.  Run: `rake fedora:count`, and save the output for later.
+
+## Change config back to point to new system for import
 
 * Import local authorities into the new system (using the CSV file from the previous steps).  See these [notes about how to run the import](https://github.com/curationexperts/alexandria-v2#local-authorities)
 
