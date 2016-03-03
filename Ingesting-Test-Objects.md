@@ -18,7 +18,7 @@ RAILS_ENV=production bin/ingest-mods /data/forked-mods-for-adrl/mods_demo_set/de
 #### ETD import:  
 
 ```
-RAILS_ENV=production bundle exec traject -c traject_config.rb /opt/download_root/marc/004092416.xml
+RAILS_ENV=production bundle exec bin/ingest-etd /data/ETDs/proquest/*.zip
 ```
 **NOTE: The object-level ingest process holds the related collection object in memory - if you ingest collection-level metadata and object-level metadata concurrently, your collection-level metadata will likely be overwritten by the object-level ingest. Either ingest the collection-level metadata first, or wait until all members have been ingested before ingesting collection-level metadata.**
 
@@ -58,10 +58,9 @@ files: `/data/objects-mcpeak/`
 collection: `/data/adrl-dm/ingest-ready/mss292(McPeak)/mss292(McPeak)-collection.csv`  
 
 ETDs:  
-object metadata: `/opt/download_root/marc/`  
-* to be replaced by an API call to Aleph for current & complete ETD metadata  
+object metadata: API call to Aleph for current & complete ETD metadata  
 
-files: `/opt/download_root/proquest/`  
+files: `/data/ETDs/proquest/`  
 collection: `/opt/home/centos/etd/`  
 
 * ETD collection metadata is MODS, so the importer accepts a directory, not a file  
