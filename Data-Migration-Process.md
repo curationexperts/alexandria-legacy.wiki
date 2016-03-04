@@ -98,6 +98,13 @@ Change it to this:
 
 ### Changes to CSV files
 
+#### ATTRIBUTE: notes
+
+Change the column name for the note value, and make sure the `note_type` header comes before the `note` header
+
+Old name: "note_value"  
+New name: "note"
+
 #### ATTRIBUTE: work_type / typeOfResource
 
 In the work_type column, change Strings to URIs.
