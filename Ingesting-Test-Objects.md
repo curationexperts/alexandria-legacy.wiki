@@ -1,14 +1,12 @@
-## Metadata and objects available for ingest on the DCE (java 8) sandbox:
+## Metadata and objects available for ingest on the DCE sandbox (ucsb.curationexperts.com):
 
-### Sample commands (run from /opt/alexandria-2/current):
+### Sample commands (run from /opt/alexandria/current):
 #### CSV imports:  
 
 ```
-RAILS_ENV=production bin/ingest -f csv -m /data/adrl-dm/ingest-ready/pamss045\(Couper\)/pamss045\(Couper\)-objects.csv /data/objects-couper/
+RAILS_ENV=production nohup bin/ingest -f csv -m /data/adrl-dm/ingest-ready/pamss045/pamss045.csv /data/objects-couper/ 2>&1 >couper.log
 ```
-```
-RAILS_ENV=production bin/ingest -f csv -m /data/adrl-dm/ingest-ready/pamss045\(Couper\)/pamss045\(Couper\)-collection.csv Collect
-```
+
 #### MODS import:  
 
 ```
@@ -27,8 +25,7 @@ RAILS_ENV=production bundle exec bin/ingest-etd /data/ETDs/proquest/*.zip
 
 #### Cylinders
 ```
-$ RAILS_ENV=production bin/ingest-csv /data/metadata-cylinders/cylinders-collection.csv
-$ RAILS_ENV=production bin/ingest-cylinders /data/metadata-cylinders/cylinders_samples_only_marc.xml /data/objects-cylinders/
+RAILS_ENV=production nohup bin/ingest -f cyl -m /opt/download_root/marc/cylinders-metadata.xml -d /data/objects-cylinders 2>&1 >cylinders.log
 ```
 
 ### Locations
@@ -54,7 +51,6 @@ files: `/data/objects-rogers/`
 collection: `/data/adrl-dm/ingest-ready/hpamss32(Rogers)/collection/`  
 
 McPeak Photographs:  
-* (this collection won't ingest until the CSV importer can convert lc_subject strings to local subjects)  
 
 CSV metadata: `/data/adrl-dm/ingest-ready/mss292(McPeak)/mss292(McPeak)-objects.csv`  
 files: `/data/objects-mcpeak/`  
