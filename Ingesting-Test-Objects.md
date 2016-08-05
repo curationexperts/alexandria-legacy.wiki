@@ -4,15 +4,18 @@
 #### CSV imports:  
 
 ```
-RAILS_ENV=production bin/ingest-csv /data/adrl-dm/ingest-ready/pamss045\(Couper\)/pamss045\(Couper\)-objects.csv /data/objects-couper/
+RAILS_ENV=production bin/ingest -f csv -m /data/adrl-dm/ingest-ready/pamss045\(Couper\)/pamss045\(Couper\)-objects.csv /data/objects-couper/
 ```
 ```
-RAILS_ENV=production bin/ingest-csv /data/adrl-dm/ingest-ready/pamss045\(Couper\)/pamss045\(Couper\)-collection.csv Collection
+RAILS_ENV=production bin/ingest -f csv -m /data/adrl-dm/ingest-ready/pamss045\(Couper\)/pamss045\(Couper\)-collection.csv Collect
 ```
 #### MODS import:  
 
 ```
-RAILS_ENV=production bin/ingest-mods /data/forked-mods-for-adrl/mods_demo_set/demo_sbhcmss36_SantaBarbaraPicturePostcards /data/objects-postcards/
+RAILS_ENV=production nohup bin/ingest -f mods -m /data/adrl-dm/ingest-ready/sbhcmss036/collection/ 2>&1 >postcards-collection.log
+```
+```
+RAILS_ENV=production nohup bin/ingest -f mods -m /data/adrl-dm/ingest-ready/sbhcmss036/objects/ -d /data/objects-postcards 2>&1 >postcards.log
 ```
 
 #### ETD import:  
