@@ -19,7 +19,7 @@ RAILS_ENV=production nohup bin/ingest -f mods -m /data/adrl-dm/ingest-ready/sbhc
 #### ETD import:  
 
 ```
-RAILS_ENV=production bundle exec bin/ingest-etd /data/ETDs/proquest/*.zip
+RAILS_ENV=production bin/ingest -f etd /data/ETDs/proquest/*.zip
 ```
 **NOTE: The object-level ingest process holds the related collection object in memory - if you ingest collection-level metadata and object-level metadata concurrently, your collection-level metadata will likely be overwritten by the object-level ingest. Either ingest the collection-level metadata first, or wait until all members have been ingested before ingesting collection-level metadata.**
 
